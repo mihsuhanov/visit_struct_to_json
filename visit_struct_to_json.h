@@ -23,7 +23,7 @@ struct codec_status {
   static codec_status success() { return {}; }
 
   static codec_status failure(codec_errc e, std::string p = {}) {
-      return codec_status{e, std::move(p)};
+    return codec_status{e, std::move(p)};
   }
 
   explicit operator bool() const noexcept {
@@ -217,12 +217,12 @@ struct codec<T, std::enable_if_t<
 
     visit_struct::for_each(object,
       [&](const char* name, const auto& field) {
-          if (!status) return;
+        if (!status) return;
 
-          Json jf;
-          status = encode_value(jf, field, ctx);
-          if (status)
-            out[name] = std::move(jf);
+        Json jf;
+        status = encode_value(jf, field, ctx);
+        if (status)
+          out[name] = std::move(jf);
       });
 
     return status;
@@ -322,7 +322,6 @@ codec_status decode_value(const Json& in, T& value, codec_context& ctx) {
   using U = remove_cvref_t<T>;
   return codec<U>::decode(in, value, ctx);
 }
-
 
 } // namespace json_utils
 
