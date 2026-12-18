@@ -1,0 +1,1 @@
+g++ -std=c++20 -Wall -Wextra -O2 -I. visit_struct_to_json_example.cpp -o example
